@@ -1,0 +1,534 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+:root {
+  --color-background: #141414; 
+  --color-card-bg: #212121;
+  --color-text-light: #f0f0f0; 
+  --color-accent: #e50914; 
+  --color-hover-bg: #333333; 
+  --color-subtle-text: #a0a0a0; 
+  --color-dark-bg: #0d0d0d; 
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* 1. ESTILOS BASE */
+body {
+  font-family: 'Poppins', 'Arial', sans-serif; 
+  background-color: var(--color-background);
+  color: var(--color-text-light);
+  min-height: 100vh;
+  overflow-x: hidden; 
+}
+
+/* 2. BOTONES Y ESTADOS BASE */
+button {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 8px 16px;
+  background-color: var(--color-card-bg);
+  color: var(--color-text-light);
+  transition: all 0.2s ease;
+  font-weight: 500;
+  border: 1px solid transparent; 
+}
+
+button:hover {
+  background-color: var(--color-hover-bg);
+  border-color: var(--color-accent);
+}
+
+button.active {
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: bold;
+    border-color: var(--color-accent);
+}
+
+/* 3. HEADER Y BÚSQUEDA (Corregido para tus specs) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background-color: var(--color-dark-bg); 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.header h1 {
+  font-family: 'Bebas Neue', sans-serif; 
+  font-size: 2.8rem; 
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--color-accent); 
+  margin: 0;
+  flex-shrink: 0; 
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  width: 250px;
+  background-color: var(--color-card-bg);
+  border-radius: 25px;
+  padding: 5px 15px;
+  border: 1px solid #444;
+}
+
+.search-container input {
+  flex-grow: 1;
+  padding: 5px 0 5px 10px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-light);
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-container .search-icon {
+  width: 20px;
+  height: 20px;
+  filter: invert(70%);
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* 4. BARRA DE CATEGORÍAS */
+.categories-bar {
+  display: flex;
+  padding: 10px 5%;
+  gap: 15px;
+  background-color: var(--color-dark-bg);
+  border-bottom: 1px solid #333;
+}
+.categories-bar button {
+  flex-shrink: 0; 
+  font-size: 1rem;
+  padding: 8px 20px;
+}
+
+/* 5. VISTA INICIO (HOME) - Hero y Carruseles */
+
+.featured-hero {
+  position: relative;
+  height: 60vh; 
+  background-size: cover;
+  background-position: center top;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0) 60%);
+  padding: 10% 5%;
+  display: flex;
+  align-items: center;
+}
+
+.hero-left {
+  max-width: 500px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.play-button {
+    background-color: white;
+    color: black;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.info-button {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+}
+.info-button:hover { background-color: rgba(109, 109, 110, 0.9); }
+
+.rows-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  padding-bottom: 40px;
+}
+
+.carousel-section {
+  padding: 0 5%;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.carousel-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-text-light);
+}
+
+.carousel-controls {
+  display: none; 
+}
+
+.carousel-container {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+.carousel-container::-webkit-scrollbar { height: 8px; }
+.carousel-container::-webkit-scrollbar-thumb { background: var(--color-card-bg); border-radius: 999px; }
+
+.carousel-item {
+  flex: 0 0 180px; 
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--color-card-bg);
+}
+.carousel-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+.carousel-item:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7); }
+
+.carousel-item-title {
+  padding: 8px;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  text-align: center;
+  display: none; 
+}
+
+.cta-banner {
+    margin: 40px 5%;
+    padding: 30px;
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    text-align: center;
+    border-left: 5px solid var(--color-accent);
+}
+.cta-banner p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+.cta-banner button {
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: bold;
+    padding: 10px 25px;
+    border: none;
+}
+.cta-banner button:hover {
+    background-color: #f40b15;
+}
+
+/* 6. VISTA CARTELERA (GRID) Y BÚSQUEDA */
+.section-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-text-light);
+    margin: 40px 5% 20px 5%;
+}
+
+.shows-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+  gap: 20px;
+  padding: 0 5%;
+  margin-bottom: 40px;
+}
+
+.tv-show-card {
+  background-color: var(--color-card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.tv-show-card:hover {
+  transform: translateY(-5px) scale(1.03); 
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.5);
+}
+
+.tv-show-card img {
+  width: 100%;
+  height: 250px; 
+  object-fit: cover; 
+}
+
+.tv-show-card h3 {
+  font-size: 1.1rem;
+  padding: 10px;
+  margin: 0;
+}
+.tv-show-card p { display: none; }
+
+
+/* 7. PAGINACIÓN */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 5%;
+}
+
+.pagination button {
+    min-width: 40px; 
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+.pagination-ellipsis {
+    color: var(--color-subtle-text);
+    padding: 0 5px;
+    user-select: none;
+    font-size: 1.2rem;
+}
+
+/* 8. MENSAJES DE ESTADO */
+.error-message {
+  margin: 20px 5%;
+  padding: 15px;
+  background-color: #58151c;
+  color: white;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+}
+.loading-message {
+    margin: 20px 5%;
+    padding: 15px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+/* 8. VISTA DE DETALLE (SHOWDETAIL) - Estilos Base */
+.show-detail-container {
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    z-index: 10;
+    background-color: rgba(33, 33, 33, 0.9);
+    border: 1px solid var(--color-subtle-text);
+    padding: 10px 15px;
+}
+
+/* Banner Principal (Imagen grande) */
+.detail-header-section {
+    position: relative;
+    height: 70vh; 
+    background-size: cover;
+    background-position: center top;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+    margin-bottom: 30px; }
+
+/* Overlay y Título */
+.detail-header-overlay {
+    width: 100%;
+    padding: 30px 5%;
+    background: linear-gradient(to top, var(--color-background) 0%, rgba(20, 20, 20, 0.5) 100%);
+    color: white;
+}
+
+.detail-header-overlay .hero-title {
+    font-size: 3rem;
+    margin-bottom: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-family: 'Poppins', sans-serif;
+}
+.detail-meta-line {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 10px;
+}
+.detail-rating {
+    font-size: 1.5rem;
+    color: gold;
+    font-weight: bold;
+}
+.detail-meta-info {
+    font-size: 1.1rem;
+    color: var(--color-subtle-text);
+}
+
+.detail-content-wrapper {
+    display: flex;
+    flex-direction: column; 
+    padding: 30px 5%;
+    gap: 40px;
+}
+
+/* ======================================= */
+/* NUEVO: Diseño de 2 Columnas para Móviles Grandes y Tablets (576px a 991px) */
+/* ======================================= */
+@media (min-width: 576px) and (max-width: 991px) {
+    .detail-content-wrapper {
+        /* Usamos CSS Grid para columnas fluidas */
+        display: grid;
+        /* Define 2 columnas. La función minmax asegura que la columna
+           tenga al menos 150px de ancho, y si no hay espacio, se encoge (min-content)
+           o se achica (1fr) si el móvil es muy pequeño. */
+        grid-template-columns: repeat(2, minmax(150px, 1fr));
+        gap: 20px; /* Reducimos el espacio entre elementos */
+    }
+}
+
+
+/* ======================================= */
+/* MEDIA QUERY: Activa el Diseño de ESCRITORIO (992px y superior) */
+/* ======================================= */
+@media (min-width: 992px) {
+    .detail-content-wrapper {
+        display: flex; /* Cambiamos a Flexbox para el layout de escritorio */
+        flex-direction: row; /* Diseño de fila para escritorio */
+        gap: 60px;
+    }
+
+    .detail-info-box {
+        flex: 2; 
+    }
+
+    .detail-extra-box {
+        flex: 1;
+    }
+}
+
+/* Estilos de las cajas internas: Se encojerán gracias a la cuadrícula */
+.detail-seasons,
+.trailer-box,
+/* Agrega aquí cualquier otra caja interna (ej: detail-synopsis, detail-meta) */
+.detail-info-box,
+.detail-extra-box {
+    width: auto; /* Importante para que Grid o Flexbox tomen el control */
+    min-width: 0; /* Permite que el contenido se encoja correctamente */
+}
+
+/* Estilos de las cajas internas */
+.info-title {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin: 15px 0 8px 0;
+}
+.detail-seasons {
+    background-color: var(--color-card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.seasons-list {
+    list-style: none;
+    padding: 0;
+}
+.seasons-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+.trailer-box {
+    height: 150px;
+    background-color: #000;
+    border: 2px dashed #444;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    color: var(--color-subtle-text);
+}
+
+
+/* ======================================= */
+/* MEDIA QUERY: Activa el Diseño de 2 Columnas */
+/* ======================================= */
+@media (min-width: 992px) {
+    .detail-content-wrapper {
+        flex-direction: row;
+        gap: 60px;
+    }
+
+    .detail-info-box {
+        flex: 2; 
+    }
+
+    .detail-extra-box {
+        flex: 1;
+    }
+  }
+.genre-tags {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 8px; 
+}
+
+.tag {
+    background-color: #333; 
+    color: #fff;
+    padding: 4px 10px; 
+    border-radius: 15px; 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    white-space: nowrap; 
+}
+
+.tag-na {
+    font-style: italic;
+    color: #aaa;
+}
